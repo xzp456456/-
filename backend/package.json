@@ -1,0 +1,20 @@
+{
+  "name": "nuanzhuo-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "暖桌 Koa REST API",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/seed.js --force"
+  },
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^15.7.2",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "koa-static": "^5.0.0"
+  }
+}
