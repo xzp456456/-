@@ -11,7 +11,7 @@
 
     <view class="form nz-card">
       <text class="label">这桌叫什么</text>
-      <input class="input" v-model="title" maxlength="24" placeholder="比如：周五火锅，还差两双筷子" />
+      <input class="input" v-model="title" maxlength="24" placeholder="比如：晚饭火锅，还差两双筷子" />
 
       <text class="label">想吃什么</text>
       <view class="chips">
@@ -65,11 +65,11 @@
 
 <script>
 import { request, toast } from '../../utils/request.js'
-import { shanghaiNowPlus } from '../../utils/format.js'
+import { nextMealSlot } from '../../utils/format.js'
 
 export default {
   data() {
-    const later = shanghaiNowPlus(3)
+    const later = nextMealSlot()
     return {
       title: '',
       cuisine: '火锅',

@@ -1,10 +1,7 @@
 import { db, nowIso } from './db.js'
+import { nextShanghaiSlot, nextSundayShanghaiSlot, nextWeekendShanghaiSlot } from './time.js'
 
 const force = process.argv.includes('--force')
-
-function hoursFromNow(hours) {
-  return new Date(Date.now() + hours * 3600 * 1000).toISOString()
-}
 
 export function seedIfNeeded({ reset = false } = {}) {
   const count = db.prepare('SELECT COUNT(*) AS n FROM users').get().n
@@ -64,14 +61,14 @@ export function seedIfNeeded({ reset = false } = {}) {
   `)
 
   const gatherings = [
-    ['周五铜锅，还差两双筷子', '火锅', 1, 2, hoursFromNow(6), 4, 98, '微辣鸳鸯锅，能吃香菜。到了直接入座。', '/static/img/cover-hotpot.jpg', 'recruiting', [2, 3]],
-    ['下班去炭火巷烤一会儿', '烧烤', 2, 3, hoursFromNow(8), 5, 80, '想找不劝酒的朋友，烤串配酸梅汤。', '/static/img/cover-bbq.jpg', 'recruiting', [3]],
-    ['一个人也想吃寿司', '日料', 3, 4, hoursFromNow(26), 3, 120, '安静一点，边吃边聊最近看的电影。', '/static/img/cover-japanese.jpg', 'recruiting', [4, 6]],
-    ['周末家常菜拼一桌', '家常', 4, 5, hoursFromNow(30), 6, 60, '老板会做糖醋排骨，适合慢慢吃。', '/static/img/cover-home.jpg', 'recruiting', [5, 1]],
-    ['窗边咖啡，不谈工作', '咖啡', 5, 6, hoursFromNow(20), 4, 45, '带本书也行，主要是有人一起坐坐。', '/static/img/cover-cafe.jpg', 'recruiting', [6]],
-    ['夜里去吃一碗热汤面', '夜宵', 6, 6, hoursFromNow(12), 4, 35, '加班结束来一碗，不赶最后一班地铁也没关系。', '/static/img/cover-night.jpg', 'recruiting', [6, 2]],
-    ['周日早午餐，晒晒太阳', '早午餐', 7, 2, hoursFromNow(40), 4, 70, '靠窗位，适合拍照也适合发呆。', '/static/img/cover-brunch.jpg', 'recruiting', [2, 4, 5]],
-    ['小院火锅已经坐满', '火锅', 8, 5, hoursFromNow(10), 4, 90, '这桌已经满员，可以看看别的局。', '/static/img/cover-hotpot.jpg', 'full', [5, 1, 3, 4]],
+    ['铜锅小聚，还差两双筷子', '火锅', 1, 2, nextShanghaiSlot(18, 30), 4, 98, '微辣鸳鸯锅，能吃香菜。到了直接入座。', '/static/img/cover-hotpot.jpg', 'recruiting', [2, 3]],
+    ['下班去炭火巷烤一会儿', '烧烤', 2, 3, nextShanghaiSlot(19, 0), 5, 80, '想找不劝酒的朋友，烤串配酸梅汤。', '/static/img/cover-bbq.jpg', 'recruiting', [3]],
+    ['一个人也想吃寿司', '日料', 3, 4, nextShanghaiSlot(12, 0), 3, 120, '安静一点，边吃边聊最近看的电影。', '/static/img/cover-japanese.jpg', 'recruiting', [4, 6]],
+    ['周末家常菜拼一桌', '家常', 4, 5, nextWeekendShanghaiSlot(12, 0), 6, 60, '老板会做糖醋排骨，适合慢慢吃。', '/static/img/cover-home.jpg', 'recruiting', [5, 1]],
+    ['窗边咖啡，不谈工作', '咖啡', 5, 6, nextShanghaiSlot(12, 30), 4, 45, '带本书也行，主要是有人一起坐坐。', '/static/img/cover-cafe.jpg', 'recruiting', [6]],
+    ['夜里去吃一碗热汤面', '夜宵', 6, 6, nextShanghaiSlot(21, 30), 4, 35, '加班结束来一碗，不赶最后一班地铁也没关系。', '/static/img/cover-night.jpg', 'recruiting', [6, 2]],
+    ['周末早午餐，晒晒太阳', '早午餐', 7, 2, nextSundayShanghaiSlot(11, 0), 4, 70, '靠窗位，适合拍照也适合发呆。', '/static/img/cover-brunch.jpg', 'recruiting', [2, 4, 5]],
+    ['小院火锅已经坐满', '火锅', 8, 5, nextShanghaiSlot(18, 30), 4, 90, '这桌已经满员，可以看看别的局。', '/static/img/cover-hotpot.jpg', 'full', [5, 1, 3, 4]],
   ]
 
   gatherings.forEach((g, index) => {

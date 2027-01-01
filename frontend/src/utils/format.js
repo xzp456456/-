@@ -22,6 +22,24 @@ export function shanghaiNowPlus(hours) {
   return shanghaiParts(new Date(Date.now() + hours * 3600 * 1000))
 }
 
+function addShanghaiDays(parts, days) {
+  const utc = Date.parse(`${parts.year}-${parts.month}-${parts.day}T12:00:00+08:00`) + days * 24 * 3600 * 1000
+  return shanghaiParts(new Date(utc))
+}
+
+export function nextMealSlot() {
+  const now = shanghaiParts(new Date())
+  const minutesNow = Number(now.hour) * 60 + Number(now.minute)
+  if (minutesNow + 40 < 12 * 60) {
+    return { ...now, hour: '12', minute: '00' }
+  }
+  if (minutesNow + 40 < 18 * 60 + 30) {
+    return { ...now, hour: '18', minute: '30' }
+  }
+  const tomorrow = addShanghaiDays(now, 1)
+  return { ...tomorrow, hour: '12', minute: '00' }
+}
+
 export function formatTime(iso) {
   const date = shanghaiParts(new Date(iso))
   const now = shanghaiParts(new Date())
