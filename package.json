@@ -1,0 +1,13 @@
+{
+  "name": "nuanzhuo",
+  "private": true,
+  "description": "暖桌：附近约饭组局（uni-app + Koa）",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:h5": "npm --prefix frontend run dev:h5",
+    "dev:mp-weixin": "npm --prefix frontend run dev:mp-weixin",
+    "build:h5": "npm --prefix frontend run build:h5",
+    "build:mp-weixin": "npm --prefix frontend run build:mp-weixin",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+  }
+}
